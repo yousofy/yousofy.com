@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#A27A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Eight-petal rosette with a round center</title>
+  <style>#night:target { stroke: #CFA66C }</style>
+  <g id="night" transform="translate(40 40)">
+    <path d="M0 -38 L11.1299 -26.8701 L26.8701 -26.8701 L26.8701 -11.1299 L38 0 L26.8701 11.1299 L26.8701 26.8701 L11.1299 26.8701 L0 38 L-11.1299 26.8701 L-26.8701 26.8701 L-26.8701 11.1299 L-38 0 L-26.8701 -11.1299 L-26.8701 -26.8701 L-11.1299 -26.8701Z"/>
+    <g id="petal">
+      <path d="M-11.1299 -26.8701 Q-3.9 -23.45 0 -16.7 Q3.9 -23.45 11.1299 -26.8701"/>
+      <path d="M0 -16.7L0 -5.68" stroke-linecap="butt"/>
+    </g>
+    <use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <circle r="5.7" stroke-width="1.35"/>
+  </g>
+</svg>
