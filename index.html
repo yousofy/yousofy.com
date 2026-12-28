@@ -1,10 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <title>yousofy</title>
-  </head>
-  <body>
-    <h1>under construction</h1>
-  </body>
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF4E9">
+  <meta name="description" content="My background, media, education, resume, and contact information.">
+  <title>Yousof</title>
+  <script>
+    // Apply stored choices before first paint. Explicit fragment links take precedence.
+    (() => {
+      const root = document.documentElement;
+      if (location.protocol === "file:") root.classList.add("from-disk");
+      let language = "en";
+      try {
+        if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark";
+        if (localStorage.getItem("language") === "fa") language = "fa";
+      } catch { /* Preferences are optional. */ }
+      if (location.hash) language = location.hash.startsWith("#fa/") ? "fa" : "en";
+      root.lang = language;
+      root.dir = language === "fa" ? "rtl" : "ltr";
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/rosette.svg?v=4">
+  <link rel="preload" as="font" href="assets/fonts/jost.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/sahel.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="yazd.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="educational.js"></script>
+  <script defer src="interesting.js"></script>
+  <script defer src="resume.js"></script>
+  <script defer src="courses.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="index" id="index">
+      <button id="trigger" type="button" aria-controls="sections" aria-expanded="false">
+        <span class="handle" aria-hidden="true"></span>
+        <span id="index-label">Index</span>
+        <svg class="pin" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(37 12 12)">
+            <path d="M7 3h10v2l-1.6.8v5.1Q19 12.7 19 15H5q0-2.3 3.6-4.1V5.8L7 5Z" fill="currentColor" fill-opacity=".16"/>
+            <path d="M12 15v7"/>
+          </g>
+        </svg>
+      </button>
+      <nav id="sections" aria-label="Sections" inert></nav>
+    </div>
+    <div class="utilities">
+      <div class="languages" role="group" aria-label="Language">
+        <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+        <span aria-hidden="true"></span>
+        <button type="button" lang="fa" dir="rtl" data-lang="fa" aria-pressed="false">فارسی</button>
+      </div>
+      <button id="theme-switch" type="button" aria-label="Switch to dark mode">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path class="moon" d="M20.7 14.1A9.1 9.1 0 0 1 9.9 3.3a9.1 9.1 0 1 0 10.8 10.8Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4.4"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.58 4.58l1.77 1.77m11.3 11.3 1.77 1.77M4.58 19.42l1.77-1.77m11.3-11.3 1.77-1.77"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="veil" aria-hidden="true"></div>
+  <main id="main" tabindex="-1">
+    <article id="page" aria-labelledby="heading"></article>
+    <noscript>
+      <p>This site uses JavaScript to switch between sections and languages.</p>
+      <p dir="rtl" lang="fa">برای نمایش بخش‌ها و تغییر زبان، جاوااسکریپت را فعال کنید.</p>
+    </noscript>
+  </main>
+  <dialog id="course-dialog" aria-labelledby="course-heading">
+    <div class="course-sheet">
+      <header class="course-header">
+        <h2 id="course-heading"></h2>
+        <button class="close-courses" type="button" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M5 5l14 14M19 5 5 19"/>
+          </svg>
+        </button>
+      </header>
+      <div class="course-scroll" tabindex="0" role="region" aria-labelledby="course-heading"></div>
+    </div>
+  </dialog>
+  <dialog id="photo-viewer">
+    <button type="button" autofocus>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M5 5l14 14M5 19 19 5"/>
+      </svg>
+    </button>
+    <span class="photo-frame"></span>
+  </dialog>
+</body>
 </html>
